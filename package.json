@@ -4,14 +4,11 @@
   "description": "Backend nodejs",
   "main": "server.js",
   "scripts": {
-    "lint": "eslint . --ext js,jsx --report-unused-disable-directives",
     "format": "prettier --write .",
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "nodemon ./src/server.js",
     "start": "node ./src/server.js",
-    "seed:policies": "node src/seeds/seedPolicies.js",
-    "prepare": "husky",
-    "lint-staged": "lint-staged"
+    "seed:policies": "node src/seeds/seedPolicies.js"
   },
   "keywords": [
     "nodejs",
