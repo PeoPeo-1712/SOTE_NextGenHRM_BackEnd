@@ -11,7 +11,7 @@
     "seed:policies": "node src/seeds/seedPolicies.js"
   },
   "keywords": [
-    "nodejs",
+    "nodejs", 
     "react"
   ],
   "license": "ISC",
