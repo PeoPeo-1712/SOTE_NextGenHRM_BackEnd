@@ -41,6 +41,22 @@ app.use((req, res, next) => {
 console.log("🔍 FRONTEND_URL loaded from ENV:", process.env.FRONTEND_URL);
 const allowedOrigins = [process.env.FRONTEND_URL, "http://localhost:5173"];
 
+const corsOptions = {
+  origin: function (origin, callback) {
+    if (!origin) return callback(null, true); // Postman / server-to-server
+
+    if (allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    console.log("❌ Blocked by CORS:", origin, "Allowed:", allowedOrigins);
+    return callback(new Error("CORS not allowed: " + origin));
+  },
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+  credentials: true,
+  optionsSuccessStatus: 200,
+};
+
 app.use((req, res, next) => {
   res.header("Access-Control-Allow-Credentials", "true");
   next();
@@ -66,7 +82,8 @@ app.use(
   }),
 );
 
-app.options("*", cors());
+app.options("*", cors()); thành app.use(cors(corsOptions));
+app.options("*", cors(corsOptions));
 
 app.use(
   session({
