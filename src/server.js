@@ -82,7 +82,7 @@ app.use(
   }),
 );
 
-app.options("*", cors()); thành app.use(cors(corsOptions));
+app.use(cors(corsOptions));
 app.options("*", cors(corsOptions));
 
 app.use(
